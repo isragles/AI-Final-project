@@ -15,7 +15,10 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # Page configuration
 st.set_page_config(page_title="Used Car Price Estimator", layout="wide")
 
-DATA_PATH = r"C:\py\car_details_v3.csv"
+from pathlib import Path
+
+DATA_PATH = Path(__file__).parent / "car_details_v3.csv"
+
 CATEGORICAL = ["brand", "fuel", "seller_type", "transmission", "owner"]
 NUMERIC = ["year", "km_driven", "mileage", "engine", "max_power", "torque_nm", "seats"]
 FEATURES = CATEGORICAL + NUMERIC
@@ -184,15 +187,31 @@ if option == "1. Context & Problem":
     # TODO: write your own text in the blanks below (see the guide)
     st.markdown("""
     ### The Problem
+    
+    Determining a fair price for a used car can be
+    difficult because many factors affect its value,
+    such as age, mileage, brand, and engine size.
 
-
-    **Business question:** *...*
+    **Business question:** Can we estimate the selling
+    price of a used car based on its characteristics
+    and technical specifications?
 
     ### Why this dataset?
-
+    
+    The CarDekho dataset contains 8,128 used car
+    listings and 13 variables. It provides relevant
+    information for analyzing and predicting vehicle
+    prices.
 
     ### The Solution
+    
+    We developed an interactive dashboard using
+    Python, Streamlit, and Machine Learning.
 
+    We compare three regression algorithms:
+    Linear Regression, Random Forest, and
+    Gradient Boosting to select the model with
+    the lowest RMSE.
     """)
 
     col1, col2, col3 = st.columns(3)
@@ -350,5 +369,6 @@ elif option == "4. Live Prediction":
         high = max(np.expm1(quantiles[0.9].predict(input_data)[0]), prediction)
 
         st.success(f"Estimated price: **{usd(prediction)} USD**")
+        st.info(f"Estimated price range: {usd(low)} - {usd(high)} USD")
 
 
